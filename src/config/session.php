@@ -1,6 +1,7 @@
 <?php
 // src/config/session.php
 
+// Uruchomienie sesji: bez ciasteczek, strict mode i bez ID sesji w adresie URL.
 if (session_status() === PHP_SESSION_NONE) {
     ini_set('session.use_strict_mode', '1');
     ini_set('session.use_only_cookies', '1');

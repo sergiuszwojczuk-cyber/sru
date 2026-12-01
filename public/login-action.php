@@ -25,6 +25,7 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL) || $password === '') {
 
 try {
     $pdo = getDbConnection();
+    // Ograniczenie prób chroni konto i IP przed wielokrotnym zgadywaniem hasła.
     $ip = filter_var($_SERVER['REMOTE_ADDR'] ?? '', FILTER_VALIDATE_IP) ?: 'unknown';
     $buckets = loginThrottleKeys($email, $ip);
 

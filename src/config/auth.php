@@ -3,6 +3,7 @@ require_once __DIR__ . '/session.php';
 
 function requireLogin(): void
 {
+    // Ochrona wykonywana po stronie serwera; ukrycie linku w HTML nie wystarcza.
     if (!isLoggedIn()) {
         $_SESSION['error'] = 'Zaloguj się, aby otworzyć tę stronę.';
         header('Location: login.php', true, 303);

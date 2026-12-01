@@ -51,6 +51,7 @@ unset($_SESSION['error']);
 
 try {
     $pdo = getDbConnection();
+    // SELECT + walidacja unikalności są dodatkową kontrolą przed transakcją.
     $stmtCheck = $pdo->prepare('SELECT id FROM uzytkownicy WHERE email = ? LIMIT 1');
     $stmtCheck->execute([$email]);
     if ($stmtCheck->fetchColumn() !== false) {

@@ -1,5 +1,6 @@
 <?php
 
+// Funkcja wyznacza godziny rozpoczęcia, uwzględniając długość jednej usługi.
 function generateSlots(string $date, string $from, string $to, int $duration): array
 {
     $slots = [];

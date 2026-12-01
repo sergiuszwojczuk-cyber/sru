@@ -101,6 +101,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         $pdo->beginTransaction();
 
+        // Blokada FOR UPDATE zatrzymuje równoczesny zapis na tym samym rekordzie lekarza.
         $employeeLock = $pdo->prepare(
             'SELECT id FROM uzytkownicy WHERE id = ? AND rola = \'lekarz\' AND czy_aktywny = 1 FOR UPDATE'
         );
